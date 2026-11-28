@@ -15,26 +15,29 @@ printf("\033[93;1m-----------------------------------------\033[0m\n\n");
 switch(c)
 {
 case 'a': case 'A': addBegin(&head);
-break;
+                     break;
 case 'd': case 'D': deleteNode(&head);
-break;
+                    break;
 case 's': case 'S': printNode(head);
-break;
+                    break;
 case 'm': case 'M': modifyData(&head);
-break;
+                    break;
 case 'v': case 'V': saveFile(head);
-break;
+                    break;
 case 'e': case 'E': exit_sll(&head);
+                    deleteAll(&head);
+                    printf("\033[1;31m-----EXITED-----\033[0m\n\n"); 
                     return 0;
-break;
+                    break;
 case 't': case 'T': sortData(&head);
-break;
+                    break;
 case 'l': case 'L': deleteAll(&head);
-break;
+                    printf("\033[31mALL RECORDS ARE DELETED\n\033[0m");
+                    break;
 case 'r': case 'R': reverseData(&head);
-break;
+                    break;
 default:printf("\033[31mEnter valid option\033[0m\n");
-break;
+        break;
 }
 }
 return 0;
