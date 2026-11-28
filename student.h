@@ -21,3 +21,7 @@ void sortData(SLL **);
 void deleteAll(SLL **);
 void reverseData(SLL **);
 void readFile(SLL **);
+SLL *search(SLL *);
+SLL *rolls(SLL *);
+SLL *searchd(SLL *);
+SLL *rolld(SLL *);
