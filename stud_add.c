@@ -1,30 +1,45 @@
-#include "student.h"
-  
+#include "student.h"  
 void addBegin(SLL **ptr)
 {
-int roll=1;
-SLL *new,*last=*ptr;
-new=malloc(sizeof(SLL));
-printf("enter name\n");
-scanf("%s",new->name);
- do
+ int n=1;
+ SLL *new,*roll=*ptr;
+ l:
+ new=malloc(sizeof(SLL));
+ if(new==0)
+  goto l;
+ if(*ptr==0)
  {
- printf("enter percentage\n");
- scanf("%f",&new->percentage);
- if(new->percentage<0 || new->percentage>100)
- printf("invalid percentage,Try again!!\n");
- }while(new->percentage<0 || new->percentage>100);
- while(last)
- {
- if(last->rollno== roll)
- {
- roll++;
- last=*ptr;
+  printf("Enter a Name of student : ");
+  scanf("%s",new->name);
+  p:
+  printf("Enter a Percentage of %s : ",new->name);
+  scanf("%f",&new->percentage);
+  if(new->percentage>100 || new->percentage<1)
+  {
+   printf("\033[31mPercentage should b/w 1 to 100\033[0m\n");
+   goto p;
+  }
+  new->rollno=n;
  }
  else
- last=last->next;
+ {
+  printf("Enter a Name of student : ");
+  scanf("%s",new->name);
+  printf("Enter a Percentage of %s : ",new->name);
+  scanf("%f",&new->percentage);
+  while(roll)
+  {
+   if(roll->rollno==n)
+   {
+    n++;
+    roll=*ptr;
+   }
+   else
+    roll=roll->next;
+  }
+  new->rollno=n;
  }
- new->rollno=roll;
  new->next=*ptr;
  *ptr=new;
- }
+ return;
+}
