@@ -1,12 +1,13 @@
 #include"student.h"
 void deleteAll(SLL **ptr)
 {
-SLL *del=*ptr;
-while(del)
-{
-*ptr=del->next;
-free(del);
-del=*ptr;
-}
-printf("All records deleted\n");
+ SLL *nxt=*ptr;
+ while(nxt)
+ {
+  *ptr=nxt->next;
+  free(nxt);
+  nxt=*ptr;
+ }
+*ptr=0;
+return;
 }
